@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Jain Gymkhana</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #050505;
+        color: white;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(16, 185, 129, 0.16),
+            transparent 30%
+          ),
+          linear-gradient(
+            135deg,
+            rgba(20, 184, 166, 0.08),
+            rgba(15, 23, 42, 0.95) 55%
+          );
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .card-glass {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .glow {
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.45);
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #22c55e;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 text-sm text-gray-100"
+      >
+        <div class="font-black text-lg text-green-300">Jain Gymkhana Admin</div>
+
+        <nav class="flex flex-wrap gap-4">
+          <a href="index.html" class="hover:text-green-300 transition"> Home </a>
+
+          <a
+            href="vehicle.html"
+            class="hover:text-green-300 transition text-green-300"
+          >
+            Admin Dashboard
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="pt-20">
+      <section
+        class="py-20 px-6 md:px-16 bg-gradient-to-b from-black via-slate-950 to-black min-h-screen"
+      >
+        <div class="max-w-7xl mx-auto">
+          <!-- TITLE -->
+          <div class="text-center mb-16">
+            <h1
+              class="text-5xl md:text-7xl font-black text-green-400 tracking-widest"
+            >
+              ADMIN DASHBOARD
+            </h1>
+
+            <p class="text-gray-400 mt-5 text-lg">
+              Vehicle Register + Court Booking Management
+            </p>
+          </div>
+
+          <!-- GRID -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- LEFT -->
+            <div class="lg:col-span-2">
+              <div
+                class="card-glass rounded-3xl p-8 border border-white/10 shadow-2xl sticky top-24"
+              >
+                <h2 class="text-3xl font-black text-green-400 mb-8">
+                  Register Vehicle
+                </h2>
+
+                <div class="space-y-5">
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Vehicle Number
+                    </label>
+
+                    <input
+                      id="vehicleNumber"
+                      type="text"
+                      placeholder="MH-01-AB-1234"
+                      class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Owner Name
+                    </label>
+
+                    <input
+                      id="vehicleOwner"
+                      type="text"
+                      placeholder="Enter Owner Name"
+                      class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Vehicle Type
+                    </label>
+
+                    <select
+                      id="vehicleType"
+                      class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+                    >
+                      <option value="2W">2 Wheeler</option>
+                      <option value="4W">4 Wheeler</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Parking Paid
+                    </label>
+
+                    <div class="flex gap-3">
+                      <button
+                        id="paidBtn"
+                        type="button"
+                        class="flex-1 bg-green-500/30 text-green-100 border border-green-500/30 rounded-2xl px-4 py-3 font-semibold transition"
+                      >
+                        Paid
+                      </button>
+
+                      <button
+                        id="notPaidBtn"
+                        type="button"
+                        class="flex-1 bg-black/40 text-gray-200 border border-white/10 rounded-2xl px-4 py-3 font-semibold transition"
+                      >
+                        Not Paid
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Entry Time
+                    </label>
+
+                    <input
+                      id="entryTime"
+                      type="time"
+                      class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      class="block text-sm font-semibold text-gray-300 mb-2"
+                    >
+                      Exit Time
+                    </label>
+
+                    <input
+                      id="exitTime"
+                      type="time"
+                      class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-8 flex flex-col gap-4">
+                  <button
+                    id="registerEntry"
+                    class="bg-green-500 text-black px-8 py-4 rounded-2xl font-bold hover:bg-green-400 transition glow"
+                  >
+                    <i class="fas fa-arrow-right mr-2"></i>
+                    Register Entry
+                  </button>
+
+                  <button
+                    id="registerExit"
+                    class="border-2 border-green-500 text-green-400 px-8 py-4 rounded-2xl font-bold hover:bg-green-500/20 transition"
+                  >
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Register Exit
+                  </button>
+
+                  <button
+                    id="exportLog"
+                    class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-2xl font-bold transition"
+                  >
+                    <i class="fas fa-download mr-2"></i>
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="lg:col-span-3 space-y-8">
+              <!-- VEHICLE LOG -->
+              <div
+                class="card-glass rounded-3xl p-8 border border-white/10 shadow-2xl"
+              >
+                <h2 class="text-3xl font-black text-green-400 mb-8">
+                  Live Vehicle Log
+                </h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Total</p>
+                    <p
+                      id="totalVehicles"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Active</p>
+                    <p
+                      id="activeVehicles"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Entries</p>
+                    <p
+                      id="totalEntries"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Exits</p>
+                    <p
+                      id="totalExits"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  id="vehicleLog"
+                  class="space-y-4 max-h-[500px] overflow-y-auto"
+                >
+                  <div class="text-center py-16">
+                    <p class="text-gray-400 text-lg">No vehicle entries yet</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COURT BOOKINGS -->
+              <div
+                class="card-glass rounded-3xl p-8 border border-white/10 shadow-2xl"
+              >
+                <div
+                  class="flex flex-wrap justify-between items-center gap-4 mb-8"
+                >
+                  <h2 class="text-3xl font-black text-green-400">
+                    Court Bookings
+                  </h2>
+
+                  <button
+                    onclick="clearBookings()"
+                    class="bg-red-500 hover:bg-red-400 px-5 py-3 rounded-2xl font-bold text-black transition"
+                  >
+                    Clear Bookings
+                  </button>
+                </div>
+
+                <!-- BOOKING STATS -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Total Bookings</p>
+
+                    <p
+                      id="totalBookings"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">UPI Paid</p>
+
+                    <p
+                      id="upiBookings"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Cash Pending</p>
+
+                    <p
+                      id="cashBookings"
+                      class="text-3xl font-black text-yellow-300"
+                    >
+                      0
+                    </p>
+                  </div>
+
+                  <div class="bg-black/40 rounded-2xl p-4 text-center">
+                    <p class="text-gray-400 text-sm">Revenue</p>
+
+                    <p
+                      id="totalRevenue"
+                      class="text-3xl font-black text-green-400"
+                    >
+                      ₹0
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  id="bookingList"
+                  class="space-y-5 max-h-[700px] overflow-y-auto"
+                >
+                  <div class="text-center py-16">
+                    <p class="text-gray-400 text-lg">No court bookings found</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-10 border-t border-white/10 text-center bg-black">
+      <h2 class="text-3xl font-black text-green-400 tracking-widest">
+        JAIN GYMKHANA
+      </h2>
+
+      <p class="text-gray-500 mt-3">
+        Admin Dashboard & Booking Tracking System © 2026
+      </p>
+    </footer>
+
+    <script>
+      const vehicleEntries = [];
+      let parkingPaid = true;
+
+      const paidBtn = document.getElementById("paidBtn");
+      const notPaidBtn = document.getElementById("notPaidBtn");
+
+      // PAID BUTTON
+      paidBtn.addEventListener("click", () => {
+        parkingPaid = true;
+
+        paidBtn.classList.add("bg-green-500/30", "text-green-100");
+        paidBtn.classList.remove("bg-black/40", "text-gray-200");
+
+        notPaidBtn.classList.add("bg-black/40", "text-gray-200");
+        notPaidBtn.classList.remove("bg-green-500/30", "text-green-100");
+      });
+
+      // NOT PAID BUTTON
+      notPaidBtn.addEventListener("click", () => {
+        parkingPaid = false;
+
+        notPaidBtn.classList.add("bg-green-500/30", "text-green-100");
+        notPaidBtn.classList.remove("bg-black/40", "text-gray-200");
+
+        paidBtn.classList.add("bg-black/40", "text-gray-200");
+        paidBtn.classList.remove("bg-green-500/30", "text-green-100");
+      });
+
+      // REGISTER ENTRY
+      document.getElementById("registerEntry").addEventListener("click", () => {
+        const vehicle = document
+          .getElementById("vehicleNumber")
+          .value.trim()
+          .toUpperCase();
+
+        const owner = document.getElementById("vehicleOwner").value.trim();
+
+        const entry = document.getElementById("entryTime").value;
+
+        const type = document.getElementById("vehicleType").value;
+
+        const parkingFee = type === "2W" ? 50 : 200;
+
+        if (!vehicle || !owner || !entry) {
+          alert("Please enter vehicle number, owner name and entry time.");
+          return;
+        }
+
+        vehicleEntries.push({
+          id: Date.now(),
+          vehicle,
+          owner,
+          type,
+          parkingFee,
+          parkingPaid,
+          entry,
+          exit: null,
+          status: "active",
+        });
+
+        document.getElementById("vehicleNumber").value = "";
+        document.getElementById("vehicleOwner").value = "";
+        document.getElementById("entryTime").value = "";
+        document.getElementById("exitTime").value = "";
+        document.getElementById("vehicleType").value = "2W";
+
+        renderVehicleLog();
+        updateStats();
+      });
+
+      // REGISTER EXIT
+      document.getElementById("registerExit").addEventListener("click", () => {
+        const vehicle = document
+          .getElementById("vehicleNumber")
+          .value.trim()
+          .toUpperCase();
+
+        const exit = document.getElementById("exitTime").value;
+
+        if (!vehicle || !exit) {
+          alert("Please enter vehicle number and exit time.");
+          return;
+        }
+
+        const entryItem = vehicleEntries
+          .slice()
+          .reverse()
+          .find((item) => item.vehicle === vehicle && !item.exit);
+
+        if (!entryItem) {
+          alert("No active entry found for this vehicle.");
+          return;
+        }
+
+        entryItem.exit = exit;
+        entryItem.status = "exited";
+
+        document.getElementById("vehicleNumber").value = "";
+        document.getElementById("exitTime").value = "";
+
+        renderVehicleLog();
+        updateStats();
+      });
+
+      // RENDER VEHICLE LOG
+      function renderVehicleLog() {
+        const logContainer = document.getElementById("vehicleLog");
+
+        if (vehicleEntries.length === 0) {
+          logContainer.innerHTML = `
+            <div class="text-center py-16">
+              <p class="text-gray-400 text-lg">
+                No vehicle entries yet
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        logContainer.innerHTML = vehicleEntries
+          .slice()
+          .reverse()
+          .map(
+            (entry) => `
+            <div class="rounded-3xl border ${
+              entry.status === "active"
+                ? "border-green-500/50"
+                : "border-white/10"
+            } bg-black/40 p-5">
+
+              <div class="flex flex-wrap justify-between gap-4 items-start">
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Vehicle
+                  </p>
+
+                  <p class="text-2xl font-black text-white">
+                    ${entry.vehicle}
+                  </p>
+
+                  <p class="text-gray-400 text-sm mt-1">
+                    ${entry.owner}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Type
+                  </p>
+
+                  <p class="font-semibold text-white">
+                    ${entry.type === "2W" ? "2 Wheeler" : "4 Wheeler"}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Parking Fee
+                  </p>
+
+                  <p class="font-semibold text-white">
+                    ₹${entry.parkingFee}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Paid
+                  </p>
+
+                  <span class="${
+                    entry.parkingPaid ? "text-green-300" : "text-red-300"
+                  } font-bold">
+                    ${entry.parkingPaid ? "YES" : "NO"}
+                  </span>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Status
+                  </p>
+
+                  <span class="${
+                    entry.status === "active"
+                      ? "text-green-300"
+                      : "text-gray-300"
+                  } font-bold">
+                    ${entry.status.toUpperCase()}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mt-5">
+                <div class="bg-white/5 rounded-2xl p-4">
+                  <p class="text-xs uppercase text-green-300 mb-1">
+                    Entry Time
+                  </p>
+
+                  <p class="font-bold">
+                    ${entry.entry}
+                  </p>
+                </div>
+
+                <div class="bg-white/5 rounded-2xl p-4">
+                  <p class="text-xs uppercase text-green-300 mb-1">
+                    Exit Time
+                  </p>
+
+                  <p class="font-bold">
+                    ${entry.exit || "—"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `,
+          )
+          .join("");
+      }
+
+      // UPDATE STATS
+      function updateStats() {
+        document.getElementById("totalVehicles").textContent =
+          vehicleEntries.length;
+
+        document.getElementById("activeVehicles").textContent =
+          vehicleEntries.filter((v) => v.status === "active").length;
+
+        document.getElementById("totalEntries").textContent =
+          vehicleEntries.length;
+
+        document.getElementById("totalExits").textContent =
+          vehicleEntries.filter((v) => v.exit).length;
+      }
+
+      // RENDER BOOKINGS
+      function renderBookings() {
+        const bookingList = document.getElementById("bookingList");
+
+        const bookings =
+          JSON.parse(localStorage.getItem("courtBookings")) || [];
+
+        if (bookings.length === 0) {
+          bookingList.innerHTML = `
+            <div class="text-center py-16">
+              <p class="text-gray-400 text-lg">
+                No court bookings found
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        let revenue = 0;
+
+        document.getElementById("totalBookings").textContent = bookings.length;
+
+        document.getElementById("upiBookings").textContent = bookings.filter(
+          (b) => b.paymentMode === "UPI",
+        ).length;
+
+        document.getElementById("cashBookings").textContent = bookings.filter(
+          (b) => b.paymentMode === "CASH",
+        ).length;
+
+        bookings.forEach((b) => {
+          revenue += Number(b.totalAmount);
+        });
+
+        document.getElementById("totalRevenue").textContent = `₹${revenue}`;
+
+        bookingList.innerHTML = bookings
+          .slice()
+          .reverse()
+          .map(
+            (booking) => `
+            <div class="rounded-3xl border border-green-500/20 bg-black/40 p-6">
+
+              <div class="flex flex-wrap justify-between gap-5">
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Customer
+                  </p>
+
+                  <p class="text-2xl font-black text-white">
+                    ${booking.customerName}
+                  </p>
+
+                  <p class="text-gray-400 text-sm mt-1">
+                    ${booking.customerPhone}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Court
+                  </p>
+
+                  <p class="font-bold text-white">
+                    ${booking.court}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Amount
+                  </p>
+
+                  <p class="font-bold text-white">
+                    ₹${booking.totalAmount}
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-sm text-green-400 uppercase mb-1">
+                    Payment Type
+                  </p>
+
+                  <div class="flex flex-col gap-1">
+                    <span class="font-bold ${
+                      booking.paymentMode === "UPI"
+                        ? "text-green-300"
+                        : "text-blue-300"
+                    }">
+                      ${booking.paymentMode === "UPI" ? "📱 UPI Payment" : "💵 Cash Payment"}
+                    </span>
+                  
+                    <span class="text-sm ${
+                      booking.paymentStatus === "PAID"
+                        ? "text-green-300"
+                        : "text-yellow-300"
+                    }">
+                      Status: ${booking.paymentStatus}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <p class="text-sm text-green-400 uppercase mb-2">
+                  Slots
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                  ${booking.slots
+                    .map(
+                      (slot) => `
+                        <span class="bg-green-500/20 text-green-200 px-3 py-2 rounded-full text-xs font-semibold">
+                          ${slot}
+                        </span>
+                      `,
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mt-5">
+                <div class="bg-white/5 rounded-2xl p-4">
+                  <p class="text-xs uppercase text-green-300 mb-1">
+                    Booking Date
+                  </p>
+
+                  <p class="font-bold">
+                    ${booking.bookingDate}
+                  </p>
+                </div>
+
+                <div class="bg-white/5 rounded-2xl p-4">
+                  <p class="text-xs uppercase text-green-300 mb-1">
+                    Booking Time
+                  </p>
+
+                  <p class="font-bold">
+                    ${booking.bookingTime}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `,
+          )
+          .join("");
+      }
+
+      // CLEAR BOOKINGS
+      function clearBookings() {
+        if (confirm("Are you sure you want to clear all bookings?")) {
+          localStorage.removeItem("courtBookings");
+          renderBookings();
+        }
+      }
+
+      // EXPORT CSV
+      document.getElementById("exportLog").addEventListener("click", () => {
+        if (vehicleEntries.length === 0) {
+          alert("No data to export.");
+          return;
+        }
+
+        let csv =
+          "Vehicle Number,Owner Name,Vehicle Type,Parking Fee,Paid,Entry Time,Exit Time,Status\n";
+
+        vehicleEntries.forEach((entry) => {
+          csv += `"${entry.vehicle}","${entry.owner}","${
+            entry.type === "2W" ? "2 Wheeler" : "4 Wheeler"
+          }","₹${entry.parkingFee}","${
+            entry.parkingPaid ? "Yes" : "No"
+          }","${entry.entry}","${entry.exit || "-"}","${entry.status}"\n`;
+        });
+
+        const blob = new Blob([csv], {
+          type: "text/csv",
+        });
+
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+
+        a.download = `vehicle-log-${
+          new Date().toISOString().split("T")[0]
+        }.csv`;
+
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+      });
+
+      // INITIAL LOAD
+      renderBookings();
+    </script>
+  </body>
+</html>

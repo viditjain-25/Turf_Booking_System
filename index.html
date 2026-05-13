@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jain Gymkhana - Turf Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #050505;
+        color: white;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(16, 185, 129, 0.16),
+            transparent 30%
+          ),
+          linear-gradient(
+            135deg,
+            rgba(20, 184, 166, 0.08),
+            rgba(15, 23, 42, 0.95) 55%
+          );
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .hero-bg {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.75)),
+          url("image.png");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        /* Make background glow & vibrant */
+        filter: brightness(1.15) contrast(1.12) saturate(1.4);
+
+        box-shadow:
+          inset 0 0 120px rgba(34, 197, 94, 0.18),
+          inset 0 0 220px rgba(34, 197, 94, 0.08);
+
+        transform-style: preserve-3d;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Extra glow layer */
+      .hero-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(
+          circle at top,
+          rgba(34, 197, 94, 0.28),
+          transparent 45%
+        );
+
+        pointer-events: none;
+      }
+
+      .card-glass {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      #cricket,
+      #pickle,
+      #paddle {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 22px 22px 0 0;
+
+        /* Make image vibrant */
+        filter: brightness(1.15) contrast(1.12) saturate(1.35);
+
+        transition: 0.4s ease;
+
+        /* Glow */
+        box-shadow:
+          0 0 18px rgba(34, 197, 94, 0.35),
+          0 0 35px rgba(34, 197, 94, 0.18);
+      }
+
+      /* Hover Effect */
+      #cricket:hover,
+      #pickle:hover,
+      #paddle:hover {
+        transform: scale(1.04);
+
+        filter: brightness(1.25) contrast(1.15) saturate(1.5);
+
+        box-shadow:
+          0 0 25px rgba(34, 197, 94, 0.55),
+          0 0 55px rgba(34, 197, 94, 0.35);
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        #cricket,
+        #pickle,
+        #paddle {
+          height: 190px;
+        }
+      }
+
+      .slot-btn {
+        transition:
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background 0.25s ease,
+          color 0.25s ease,
+          box-shadow 0.25s ease;
+        position: relative;
+      }
+
+      .slot-btn:hover {
+        transform: scale(1.08) translateY(-3px);
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+      }
+
+      .slot-btn:active {
+        transform: scale(0.96);
+      }
+
+      .selected-slot {
+        background: linear-gradient(
+          135deg,
+          #22c55e 0%,
+          #16a34a 100%
+        ) !important;
+        color: black !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.6) !important;
+        animation: pulse 0.5s ease-out;
+      }
+
+      .sports-card {
+        transition:
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.4s ease;
+      }
+
+      .sports-card:hover {
+        transform: perspective(1000px) translateY(-15px) rotateX(3deg)
+          scale(1.01);
+        box-shadow: 0 25px 50px rgba(34, 197, 94, 0.25);
+      }
+
+      .glow {
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.45);
+      }
+
+      .booking-highlight {
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 25px rgba(34, 197, 94, 0.32);
+        }
+        50% {
+          transform: scale(1.02);
+          box-shadow: 0 0 40px rgba(34, 197, 94, 0.45);
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -1000px 0;
+        }
+        100% {
+          background-position: 1000px 0;
+        }
+      }
+
+      .animate-in {
+        animation: slideDown 0.3s ease-out;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #22c55e;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl"
+    >
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 text-sm text-gray-100"
+      >
+        <div class="font-black text-lg text-green-300">Jain Gymkhana</div>
+        <nav class="flex flex-wrap gap-4">
+          <a href="#courts" class="hover:text-green-300 transition">Courts</a>
+          <a href="#checkout" class="hover:text-green-300 transition">Booking</a>
+          <a href="vehicle.html" class="hover:text-green-300 transition">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-20">
+      <section
+        class="hero-bg h-[92vh] flex items-center justify-center text-center px-6"
+      >
+        <div class="max-w-4xl">
+          <h1
+            class="text-5xl md:text-7xl font-black text-green-400 tracking-widest drop-shadow-lg"
+          >
+            JAIN GYMKHANA
+          </h1>
+          <p
+            class="mt-6 text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+          >
+            Book turf, pickle ball and paddle courts from 06:00 AM until 02:00
+            AM with multi-slot booking and instant checkout.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4 justify-center">
+            <a href="#courts">
+              <button
+                class="bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-2xl transition duration-300 hover:scale-110 glow booking-highlight"
+              >
+                Book Now
+              </button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="courts"
+        class="py-20 px-6 md:px-16 bg-gradient-to-b from-black via-slate-950 to-black"
+      >
+        <div class="text-center mb-16">
+          <h2 class="text-5xl font-black text-green-400">Available Courts</h2>
+          <p class="text-gray-400 mt-4 text-lg">
+            Select your court type and book your preferred time slots
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-10">
+          <!-- TURF -->
+          <div
+            class="sports-card rounded-3xl overflow-hidden card-glass shadow-2xl"
+          >
+            <div class="relative h-72 overflow-hidden">
+              <img src="cricket.jpg" id="cricket" />
+              <div class="absolute inset-0 bg-black/50"></div>
+              <div class="absolute bottom-5 left-5">
+                <h2 class="text-3xl font-bold">Cricket / Football Turfs</h2>
+              </div>
+            </div>
+            <div class="p-6 space-y-4" id="turf-container">
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20 court-item"
+                data-court="Turf 1"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">Turf 1</p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="selectCourt('Turf 1', 'turf-slots-1')"
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">Turf 2</p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="selectCourt('Turf 2', 'turf-slots-2')"
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">Turf 3</p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="selectCourt('Turf 3', 'turf-slots-3')"
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="turf-slots-1"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="turf-slots-2"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="turf-slots-3"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PICKLE -->
+          <div
+            class="sports-card rounded-3xl overflow-hidden card-glass shadow-2xl"
+          >
+            <div class="relative h-72 overflow-hidden">
+              <img src="pickle.jpg" id="pickle" />
+              <div class="absolute inset-0 bg-black/50"></div>
+              <div class="absolute bottom-5 left-5">
+                <h2 class="text-3xl font-bold">PickleBall Courts</h2>
+              </div>
+            </div>
+            <div class="p-6 space-y-4" id="pickle-container">
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      PickleBall Court 1
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('PickleBall Court 1', 'pickle-slots-1')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      PickleBall Court 2
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('PickleBall Court 2', 'pickle-slots-2')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      PickleBall Court 3
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('PickleBall Court 3', 'pickle-slots-3')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="pickle-slots-1"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="pickle-slots-2"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="pickle-slots-3"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PADDLE -->
+          <div
+            class="sports-card rounded-3xl overflow-hidden card-glass shadow-2xl"
+          >
+            <div class="relative h-72 overflow-hidden">
+              <img src="paddle.jpg" id="paddle" />
+              <div class="absolute inset-0 bg-black/50"></div>
+              <div class="absolute bottom-5 left-5">
+                <h2 class="text-3xl font-bold">Paddle Ball Courts</h2>
+              </div>
+            </div>
+            <div class="p-6 space-y-4" id="paddle-container">
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      Paddle Ball Court 1
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('Paddle Ball Court 1', 'paddle-slots-1')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      Paddle Ball Court 2
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('Paddle Ball Court 2', 'paddle-slots-2')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-green-500/20"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-lg font-semibold text-white">
+                      Paddle Ball Court 3
+                    </p>
+                    <p class="text-sm text-gray-400 mt-1">₹1500 / Hour</p>
+                  </div>
+                  <button
+                    class="court-select-btn bg-green-500 text-black px-5 py-3 rounded-2xl font-bold hover:bg-green-400 transition"
+                    onclick="
+                      selectCourt('Paddle Ball Court 3', 'paddle-slots-3')
+                    "
+                  >
+                    Select
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="paddle-slots-1"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="paddle-slots-2"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+
+              <div
+                class="rounded-3xl bg-black/40 p-5 border border-white/10 hidden"
+                id="paddle-slots-3"
+              >
+                <h3 class="text-xl font-bold text-white mb-4">
+                  Choose Your Time Slots
+                </h3>
+                <div
+                  class="slot-grid grid grid-cols-2 sm:grid-cols-3 gap-2"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="checkout"
+        class="py-20 px-6 md:px-16 bg-gradient-to-b from-[#041b2c] via-black to-[#050505]"
+      >
+        <div class="max-w-6xl mx-auto grid grid-cols-1 xl:grid-cols-2 gap-10">
+          <div
+            class="card-glass rounded-3xl p-8 border border-white/10 shadow-2xl"
+          >
+            <h2 class="text-4xl font-black text-green-400 mb-8">
+              Your Booking
+            </h2>
+            <div class="space-y-5">
+              <input
+                id="customerName"
+                type="text"
+                placeholder="Full Name"
+                class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+              />
+              <input
+                id="customerPhone"
+                type="tel"
+                placeholder="Phone Number"
+                class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+              />
+
+              <div
+                class="bg-green-500/10 border border-green-500/20 rounded-3xl p-5"
+              >
+                <h3 class="text-lg font-bold text-green-300 mb-3">
+                  Court Selected
+                </h3>
+                <p id="selectedCourt" class="text-xl font-bold text-white">
+                  Not selected yet
+                </p>
+              </div>
+
+              <div
+                class="bg-green-500/10 border border-green-500/20 rounded-3xl p-5"
+              >
+                <h3 class="text-lg font-bold text-green-300 mb-3">
+                  Time Slots Selected
+                </h3>
+                <div
+                  id="selectedSlots"
+                  class="flex flex-wrap gap-2 text-sm"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="card-glass rounded-3xl p-8 border border-white/10 shadow-2xl"
+          >
+            <h2 class="text-4xl font-black text-green-400 mb-8">
+              Price Summary
+            </h2>
+            <div class="bg-black/40 rounded-3xl p-6 space-y-4 mb-6">
+              <div class="flex justify-between text-lg">
+                <span>Selected Hours</span>
+                <span id="bookingHours">0 Hours</span>
+              </div>
+              <div class="flex justify-between text-lg">
+                <span>Price Per Hour</span>
+                <span id="pricePerHour">₹1500</span>
+              </div>
+              <div class="flex justify-between text-lg">
+                <span>Total Price</span>
+                <span id="bookingPrice">₹0</span>
+              </div>
+
+              <div
+                class="border-t border-white/10 pt-5 flex justify-between text-2xl font-black text-green-400"
+              >
+                <span>Grand Total</span>
+                <span id="totalPrice">₹0</span>
+              </div>
+            </div>
+
+            <button
+              id="proceedPayment"
+              class="w-full bg-gradient-to-r from-green-500 to-green-300 text-black py-5 rounded-2xl text-xl font-black hover:scale-[1.02] transition"
+            >
+              Proceed to Payment
+            </button>
+            <p id="checkoutMessage" class="text-gray-300 mt-4 text-sm"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENT MODAL -->
+      <div
+        id="paymentModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      >
+        <div
+          class="card-glass rounded-3xl border border-white/10 p-8 max-w-md w-full mx-6 shadow-2xl animate-in"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-black text-green-400">Choose Payment</h2>
+            <button
+              onclick="closePaymentModal()"
+              class="text-gray-400 hover:text-white text-2xl font-bold"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <button
+              id="upiPaymentBtn"
+              class="w-full bg-green-500 hover:bg-green-400 text-black py-4 rounded-2xl font-bold transition duration-300 transform hover:scale-105"
+              onclick="showUPIPayment()"
+            >
+              <i class="fas fa-mobile mr-2"></i>UPI Payment
+            </button>
+            <button
+              id="cashPaymentBtn"
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-2xl font-bold transition duration-300 transform hover:scale-105"
+              onclick="showCashPayment()"
+            >
+              <i class="fas fa-money-bill mr-2"></i>Cash Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI PAYMENT MODAL -->
+      <div
+        id="upiModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      >
+        <div
+          class="card-glass rounded-3xl border border-white/10 p-8 max-w-md w-full mx-6 shadow-2xl animate-in"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-black text-green-400">UPI Payment</h2>
+            <button
+              onclick="closeUPIModal()"
+              class="text-gray-400 hover:text-white text-2xl font-bold"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            <div
+              class="bg-white rounded-2xl p-6 flex justify-center items-center h-56"
+            >
+              <div class="text-center">
+                <p class="text-gray-600 font-semibold mb-2">Scan to Pay</p>
+                <svg viewBox="0 0 200 200" class="w-40 h-40 mx-auto">
+                  <rect width="200" height="200" fill="white" />
+                  <rect x="20" y="20" width="30" height="30" fill="black" />
+                  <rect x="150" y="20" width="30" height="30" fill="black" />
+                  <rect x="20" y="150" width="30" height="30" fill="black" />
+                  <rect
+                    x="70"
+                    y="70"
+                    width="60"
+                    height="60"
+                    fill="black"
+                    opacity="0.1"
+                  />
+                  <circle cx="100" cy="100" r="20" fill="black" opacity="0.3" />
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-gray-300 text-sm mb-2">UPI ID</p>
+              <div class="flex gap-2">
+                <input
+                  id="upiId"
+                  type="text"
+                  value="jain.gymkhana@upi"
+                  readonly
+                  class="flex-1 bg-black/40 border border-white/10 rounded-2xl px-4 py-3 text-white"
+                />
+                <button
+                  onclick="copyUPI()"
+                  class="bg-green-500 hover:bg-green-400 text-black px-4 py-3 rounded-2xl font-bold transition"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-gray-300 text-sm mb-2"
+                >Enter Your UPI ID</label
+              >
+              <input
+                id="userUpiId"
+                type="text"
+                placeholder="your.upi@bank"
+                class="w-full bg-black/40 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-green-500/50 transition"
+              />
+            </div>
+
+            <button
+              onclick="confirmUPIPayment()"
+              class="w-full bg-green-500 hover:bg-green-400 text-black py-4 rounded-2xl font-bold transition duration-300 transform hover:scale-105"
+            >
+              Confirm Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH PAYMENT MODAL -->
+      <div
+        id="cashModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      >
+        <div
+          class="card-glass rounded-3xl border border-white/10 p-8 max-w-md w-full mx-6 shadow-2xl animate-in"
+        >
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-black text-green-400">Cash Payment</h2>
+            <button
+              onclick="closeCashModal()"
+              class="text-gray-400 hover:text-white text-2xl font-bold"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="space-y-6">
+            <div
+              class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-6 text-center"
+            >
+              <i class="fas fa-coins text-5xl text-blue-400 mb-4 block"></i>
+              <p class="text-white font-semibold text-lg">
+                Please pay at counter
+              </p>
+              <p
+                id="cashAmount"
+                class="text-3xl font-black text-green-400 mt-3"
+              >
+                ₹0
+              </p>
+            </div>
+
+            <div
+              class="bg-black/40 rounded-2xl p-4 text-gray-300 text-sm space-y-3"
+            >
+              <p class="flex items-start gap-2">
+                <i class="fas fa-check text-green-400 mt-1 flex-shrink-0"></i
+                ><span>Reach the counter with your booking reference</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <i class="fas fa-check text-green-400 mt-1 flex-shrink-0"></i
+                ><span>Make payment in cash</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <i class="fas fa-check text-green-400 mt-1 flex-shrink-0"></i
+                ><span>Get booking confirmation receipt</span>
+              </p>
+            </div>
+
+            <button
+              onclick="confirmCashPayment()"
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-2xl font-bold transition duration-300 transform hover:scale-105"
+            >
+              I've Paid at Counter
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-10 border-t border-white/10 text-center bg-black">
+      <h2 class="text-3xl font-black text-green-400 tracking-widest">
+        JAIN GYMKHANA
+      </h2>
+      <p class="text-gray-500 mt-3">Premium Sports Booking Platform © 2026</p>
+    </footer>
+
+    <script>
+      let currentSelectedCourt = null;
+      let currentSlotsContainer = null;
+
+      const slotTimes = [
+        { display: "6:00-7:00", value: "06:00" },
+        { display: "7:00-8:00", value: "07:00" },
+        { display: "8:00-9:00", value: "08:00" },
+        { display: "9:00-10:00", value: "09:00" },
+        { display: "10:00-11:00", value: "10:00" },
+        { display: "11:00-12:00", value: "11:00" },
+        { display: "12:00-1:00", value: "12:00" },
+        { display: "1:00-2:00", value: "13:00" },
+        { display: "2:00-3:00", value: "14:00" },
+        { display: "3:00-4:00", value: "15:00" },
+        { display: "4:00-5:00", value: "16:00" },
+        { display: "5:00-6:00", value: "17:00" },
+        { display: "6:00-7:00", value: "18:00" },
+        { display: "7:00-8:00", value: "19:00" },
+        { display: "8:00-9:00", value: "20:00" },
+        { display: "9:00-10:00", value: "21:00" },
+        { display: "10:00-11:00", value: "22:00" },
+        { display: "11:00-12:00", value: "23:00" },
+        { display: "12:00-1:00", value: "00:00" },
+        { display: "1:00-2:00", value: "01:00" },
+        { display: "2:00 AM", value: "02:00" },
+      ];
+
+      const pricePerHour = 1500;
+
+      function selectCourt(courtName, slotsContainerId) {
+        if (currentSlotsContainer) {
+          currentSlotsContainer.classList.add("hidden");
+        }
+
+        const newContainer = document.getElementById(slotsContainerId);
+
+        newContainer.classList.remove("hidden");
+
+        currentSlotsContainer = newContainer;
+        currentSelectedCourt = courtName;
+
+        document.getElementById("selectedCourt").textContent = courtName;
+
+        setTimeout(() => {
+          newContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }, 100);
+      }
+
+      // CREATE SLOT BUTTONS
+      const allSlotContainers = document.querySelectorAll(".slot-grid");
+
+      allSlotContainers.forEach((container) => {
+        slotTimes.forEach((timeObj) => {
+          const button = document.createElement("button");
+
+          button.type = "button";
+
+          button.className =
+            "slot-btn bg-gray-800 text-gray-200 py-3 rounded-2xl w-full transition hover:bg-green-500/80 hover:text-black font-semibold";
+
+          button.textContent = timeObj.display;
+
+          button.dataset.time = timeObj.display;
+          button.dataset.value = timeObj.value;
+
+          button.addEventListener("click", () => {
+            button.classList.toggle("selected-slot");
+
+            updateBookingSummary();
+          });
+
+          container.appendChild(button);
+        });
+      });
+
+      function updateBookingSummary() {
+        const selectedButtons = document.querySelectorAll(
+          ".slot-btn.selected-slot",
+        );
+
+        const selectedTimes = Array.from(selectedButtons).map(
+          (btn) => btn.dataset.time,
+        );
+
+        const selectedSlotsEl = document.getElementById("selectedSlots");
+
+        selectedSlotsEl.innerHTML = selectedTimes.length
+          ? selectedTimes
+              .map(
+                (time) =>
+                  `<span class="bg-green-500/20 text-green-200 px-3 py-2 rounded-full text-xs font-semibold">${time}</span>`,
+              )
+              .join("")
+          : '<span class="text-gray-400">No slot selected yet.</span>';
+
+        const hours = selectedTimes.length;
+
+        const bookingPrice = hours * pricePerHour;
+
+        document.getElementById("bookingHours").textContent =
+          `${hours} Hour${hours === 1 ? "" : "s"}`;
+
+        document.getElementById("bookingPrice").textContent =
+          `₹${bookingPrice}`;
+
+        document.getElementById("totalPrice").textContent = `₹${bookingPrice}`;
+
+        document.getElementById("cashAmount").textContent = `₹${bookingPrice}`;
+      }
+
+      updateBookingSummary();
+
+      // PAYMENT BUTTON
+      document
+        .getElementById("proceedPayment")
+        .addEventListener("click", () => {
+          const name = document.getElementById("customerName").value.trim();
+
+          const phone = document.getElementById("customerPhone").value.trim();
+
+          const selectedButtons = document.querySelectorAll(
+            ".slot-btn.selected-slot",
+          );
+
+          if (!name || !phone) {
+            alert("Please enter your name and phone number");
+            return;
+          }
+
+          if (!currentSelectedCourt) {
+            alert("Please select a court");
+            return;
+          }
+
+          if (!selectedButtons.length) {
+            alert("Please select at least one slot");
+            return;
+          }
+
+          document.getElementById("paymentModal").classList.remove("hidden");
+        });
+
+      function closePaymentModal() {
+        document.getElementById("paymentModal").classList.add("hidden");
+      }
+
+      function showUPIPayment() {
+        closePaymentModal();
+
+        document.getElementById("upiModal").classList.remove("hidden");
+      }
+
+      function showCashPayment() {
+        closePaymentModal();
+
+        document.getElementById("cashModal").classList.remove("hidden");
+      }
+
+      function closeUPIModal() {
+        document.getElementById("upiModal").classList.add("hidden");
+      }
+
+      function closeCashModal() {
+        document.getElementById("cashModal").classList.add("hidden");
+      }
+
+      function copyUPI() {
+        const upiId = document.getElementById("upiId").value;
+
+        navigator.clipboard.writeText(upiId);
+
+        alert("UPI ID copied");
+      }
+
+      // SAVE BOOKING
+      function saveBooking(paymentMethod, paymentStatus) {
+        const name = document.getElementById("customerName").value.trim();
+
+        const phone = document.getElementById("customerPhone").value.trim();
+
+        const selectedButtons = document.querySelectorAll(
+          ".slot-btn.selected-slot",
+        );
+
+        const slots = Array.from(selectedButtons).map(
+          (btn) => btn.dataset.time,
+        );
+
+        const totalAmount = document.getElementById("totalPrice").textContent;
+
+        const booking = {
+          id: "BOOK-" + Date.now(),
+          customerName: name,
+          customerPhone: phone,
+          court: currentSelectedCourt,
+          slots: slots,
+          totalAmount: totalAmount,
+          paymentMethod: paymentMethod,
+          paymentStatus: paymentStatus,
+          bookingDate: new Date().toLocaleDateString(),
+          bookingTime: new Date().toLocaleTimeString(),
+          createdAt: new Date().toISOString(),
+        };
+
+        let existingBookings =
+          JSON.parse(localStorage.getItem("courtBookings")) || [];
+
+        existingBookings.unshift(booking);
+
+        localStorage.setItem("courtBookings", JSON.stringify(existingBookings));
+      }
+
+      // UPI PAYMENT
+      function confirmUPIPayment() {
+        const userUpiId = document.getElementById("userUpiId").value.trim();
+
+        if (!userUpiId) {
+          alert("Please enter your UPI ID");
+          return;
+        }
+
+        saveBooking("UPI", "Paid");
+
+        alert("UPI Payment Successful!\n\nBooking Confirmed Successfully.");
+
+        closeUPIModal();
+
+        resetBooking();
+      }
+
+      // CASH PAYMENT
+      function confirmCashPayment() {
+        saveBooking("Cash", "Pending");
+
+        alert("Cash Booking Confirmed!\n\nPlease pay at counter.");
+
+        closeCashModal();
+
+        resetBooking();
+      }
+
+      function resetBooking() {
+        document.getElementById("customerName").value = "";
+
+        document.getElementById("customerPhone").value = "";
+
+        document.getElementById("selectedCourt").textContent =
+          "Not selected yet";
+
+        document.getElementById("selectedSlots").innerHTML =
+          '<span class="text-gray-400">No slot selected yet.</span>';
+
+        document.querySelectorAll(".slot-btn.selected-slot").forEach((btn) => {
+          btn.classList.remove("selected-slot");
+        });
+
+        currentSelectedCourt = null;
+
+        if (currentSlotsContainer) {
+          currentSlotsContainer.classList.add("hidden");
+        }
+
+        currentSlotsContainer = null;
+
+        updateBookingSummary();
+      }
+    </script>
+  </body>
+</html>
